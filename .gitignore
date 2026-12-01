@@ -1,4 +1,6 @@
-main
-tests_bin
-essai*
+/main
+/tests_bin
 *.o
+*_out/
+.vscode/
+essai*
