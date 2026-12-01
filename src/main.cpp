@@ -1,5 +1,6 @@
 #include <iostream>
 #include "1etatcellule/etatcellule.h"
+#include "2grille/grille.h"
 
 
 /* test etatCellule
@@ -9,4 +10,27 @@ int main () {
     delete e; 
     return 0;
 }
+
+    
 */
+
+
+int main() {
+//la c'est la taille de la grille     ( à garder pour le main)
+    Grille g(6,7);
+//test des méthodes (ajout dans la grille)
+    std::cout << g.getLignes() << " " << g.getColonnes() << std::endl;
+    std::cout << g.estVivante(2, 3) << std::endl;
+    g.setEtat(2, 3, &VIVANT);
+    std::cout << g.estVivante(2, 3) << std::endl;
+
+    // Afficher toute la grille
+    for (int l = 0; l < g.getLignes(); l++) {
+        for (int c = 0; c < g.getColonnes(); c++) {
+            std::cout << g.estVivante(l, c) << " ";
+        }
+        std::cout << std::endl;
+    }
+
+    return 0;
+}

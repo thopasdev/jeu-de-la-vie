@@ -22,5 +22,8 @@ public:
     bool estVivant() const override { return false; }
 };
 
+// clé état cellule 
+inline const EtatVivant VIVANT{};
+inline const EtatMort   MORT{};
 
 #endif
