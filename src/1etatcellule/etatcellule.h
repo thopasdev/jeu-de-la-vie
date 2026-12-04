@@ -22,7 +22,7 @@ public:
     bool estVivant() const override { return false; }
 };
 
-// clé état cellule 
+//état cellule 
 inline const EtatVivant VIVANT{};
 inline const EtatMort   MORT{};
 
