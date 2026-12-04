@@ -2,50 +2,59 @@
 #include "1etatcellule/etatcellule.h"
 #include "2grille/grille.h"
 #include "3regle-parametres/regle.h"
+#include "4fichiers/lecteurfichiers.h"
+#include "5affichage/affichageconsole.h"
+#include "6jeu/jeu.h"
 
 int main() {
-    // la c'est la taille de la grille     ( à garder pour le main)
-    Grille g(6, 7);
+    //etats
+    std::cout << "VIVANT : " << VIVANT.estVivant() << std::endl;            // 1
+    std::cout << "MORT : " << MORT.estVivant() << std::endl;                // 0
 
-    // test des méthodes (ajout dans la grille)
-    std::cout << g.getLignes() << " " << g.getColonnes() << std::endl;
-    std::cout << g.estVivante(2, 3) << std::endl;
-    g.setEtat(2, 3, &VIVANT);
-    std::cout << g.estVivante(2, 3) << std::endl;
+    //cellule nait morte puis vivante
+    Cellule cell;
+    cell.setEtat(&VIVANT);
+    std::cout << "Cellule : " << cell.estVivant() << std::endl;             // 1
 
-    // clignotant (3 cases en ligne)
+    //grille + clignotant (3 cases en ligne)
+    Grille g(5, 5);
+    g.setEtat(2, 1, &VIVANT);
     g.setEtat(2, 2, &VIVANT);
-    g.setEtat(2, 4, &VIVANT);
+    g.setEtat(2, 3, &VIVANT);
 
-    // Afficher toute la grille
-    for (int l = 0; l < g.getLignes(); l++) {
-        for (int c = 0; c < g.getColonnes(); c++) {
-            std::cout << g.estVivante(l, c) << " ";
-        }
-        std::cout << std::endl;
+    // taille grille
+    std::cout << "Taille : " << g.getLignes() << " x " << g.getColonnes() << std::endl;  // 5 x 5
+    // case
+    std::cout << "Case (2,2) : " << g.estVivante(2, 2) << std::endl;                    // 1
+    //hors grille
+    std::cout << "Dans la grille (9,9) : " << g.estdansGrille(9, 9) << std::endl;       // 0
+    //voisines au dessus du milieu
+    std::cout << "Voisines de (1,2) : " << g.compterVoisines(1, 2) << std::endl;        // 3
+    //compare grille
+    std::cout << "Egale a elle-meme : " << g.estEgale(g) << std::endl;                  // 1
+
+    //regle conway
+    RegleConway conway;
+    std::cout << "Morte + 3 voisines : " << conway.prochainEtat(&MORT, 3)->estVivant() << std::endl;  // 1
+
+    //lecteur fichier + console + jeu
+    try {
+        LecteurFichier lecteur;
+        Grille lue = lecteur.lire("grilles/clignotant.txt");
+        std::cout << "Fichier lu = clignotant : " << lue.estEgale(g) << std::endl;      // 1
+
+        // ecrit iteration 0 a 3 dans clignotant_out
+        AffichageConsole console("grilles/clignotant.txt");
+        Jeu jeu(lue, &conway, &console, 4);
+        jeu.lancer();
+    } catch (const std::exception& e) {
+        std::cout << "Erreur : " << e.what() << std::endl;
     }
 
-    // test de compterVoisines
-    std::cout << "Voisines de (2,2) : " << g.compterVoisines(2, 2) << std::endl;   // 1
-    std::cout << "Voisines de (2,3) : " << g.compterVoisines(2, 3) << std::endl;   // 2
-    std::cout << "Voisines de (1,3) : " << g.compterVoisines(1, 3) << std::endl;   // 3
-    std::cout << "Voisines de (0,0) : " << g.compterVoisines(0, 0) << std::endl;   // 0
-
-    // test de estEgale
-    Grille a(3, 3);
-    Grille b(3, 3);
-    std::cout << "a et b vides : " << a.estEgale(b) << std::endl;              // 1
-    b.setEtat(1, 1, &VIVANT);
-    std::cout << "b modifiee : " << a.estEgale(b) << std::endl;                // 0
-
-    // test de la règle de Conway (toute seule, sans grille)
-    RegleConway regle;
-    std::cout << "Morte + 3 voisines   : " << regle.prochainEtat(&MORT,   3)->estVivant() << std::endl;  // 1
-    std::cout << "Morte + 2 voisines   : " << regle.prochainEtat(&MORT,   2)->estVivant() << std::endl;  // 0
-    std::cout << "Vivante + 2 voisines : " << regle.prochainEtat(&VIVANT, 2)->estVivant() << std::endl;  // 1
-    std::cout << "Vivante + 3 voisines : " << regle.prochainEtat(&VIVANT, 3)->estVivant() << std::endl;  // 1
-    std::cout << "Vivante + 1 voisine  : " << regle.prochainEtat(&VIVANT, 1)->estVivant() << std::endl;  // 0
-    std::cout << "Vivante + 4 voisines : " << regle.prochainEtat(&VIVANT, 4)->estVivant() << std::endl;  // 0
+    //test unitaire : 2 tours -> clignotant revient pareil
+    Jeu test(g, &conway, nullptr, 2);  // nullptr = pas d'affichage
+    test.avancer(2);
+    std::cout << "Test unitaire (2 tours) : " << test.getGrille().estEgale(g) << std::endl;  // 1
 
     return 0;
 }
