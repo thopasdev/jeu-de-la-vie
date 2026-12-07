@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
+#include <algorithm>
 #include "4fichiers/lecteurfichiers.h"
 #include "5affichage/affichageconsole.h"
 #include "5affichage/affichagesfml.h"
@@ -9,7 +10,7 @@
 int main(int argc, char* argv[]) {
     //verif parametres
     if (argc < 3) {
-        std::cout << "Utilisation : ./main <fichier> <console/graphique> [tours]" << std::endl;
+        std::cout << "Utilisation : ./main <fichier> <console/graphique> [tours] [torique]" << std::endl;   //ajout torique
         return 1;
     }
 
@@ -26,13 +27,16 @@ int main(int argc, char* argv[]) {
         //lecture fichier
         LecteurFichier lecteur;
         Grille grille = lecteur.lire(chemin);
+        if (argc >= 5 && std::string(argv[4]) == "torique") grille.setTorique(true);   //ajout torique
 
         //choix affichage
         Affichage* affichage = nullptr;
         if (mode == "console") {
             affichage = new AffichageConsole(chemin);
         } else if (mode == "graphique") {
-            affichage = new Affichagesfml(grille.getLignes(), grille.getColonnes(), 40);
+            int taille = 800 / std::max(grille.getLignes(), grille.getColonnes());
+            if (taille < 1) taille = 1;
+            affichage = new Affichagesfml(grille.getLignes(), grille.getColonnes(), taille);
         } else {
             throw std::runtime_error("Mode inconnu : " + mode);
         }

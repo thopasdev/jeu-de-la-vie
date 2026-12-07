@@ -9,6 +9,7 @@ private:
     int lignes;
     int colonnes;
     std::vector<std::vector<Cellule>> cellules;
+    bool torique = false;   //relie les bords
 
 public:
     //constru l x c cellules, toutes mortes
@@ -17,6 +18,7 @@ public:
         colonnes = c;
         cellules = std::vector<std::vector<Cellule>>(l, std::vector<Cellule>(c));
     }
+    void setTorique(bool t) { torique = t; }
 
     //taille grille
     int getLignes() const { return lignes; }
@@ -42,6 +44,10 @@ public:
 
     //1 si vivante, 0 sinon (pour additionner)
     int valeur(int l, int c) const {
+        if (torique) {
+            l = (l + lignes) % lignes;
+            c = (c + colonnes) % colonnes;
+        }
         if (estVivante(l, c)) return 1;
         return 0;
     }

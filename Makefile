@@ -15,7 +15,12 @@ all: main
 main: $(SRC) $(HEADERS)
 	$(CXX) $(CXXFLAGS) $(SRC) -o main $(LDLIBS)
 
+#torique : le planeur traverse les bords
 run: main
+	./main grilles/planeur.txt graphique 200 torique
+
+#bords = murs : le planeur s'arrete (stable au tour 29)
+run-normal: main
 	./main grilles/planeur.txt graphique 100
 
 tests_bin: $(SRC_SANS_MAIN) $(TESTS) $(HEADERS)
@@ -27,5 +32,4 @@ test: tests_bin
 clean:
 	rm -f main tests_bin
 
-.PHONY: all run test clean
-
+.PHONY: all run run-normal test clean

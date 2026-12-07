@@ -33,7 +33,7 @@ private:
 public:
     //Tour suivant grille suivante dans un brouillon (sans toucher l'actuelle)
     Grille calculerSuivante() const {
-        Grille suivante(grille.getLignes(), grille.getColonnes());
+        Grille suivante = grille;
         for (int l = 0; l < grille.getLignes(); l++) {
             for (int c = 0; c < grille.getColonnes(); c++) {
                 suivante.setEtat(l, c, calculerCase(l, c));
@@ -43,7 +43,6 @@ public:
     }
 
 private:
-    //Fin de tour
     bool jouerUnTour(int tour) {
         affichage->afficher(grille, tour);
         Grille suivante = calculerSuivante();
@@ -56,7 +55,7 @@ private:
     }
 
 public:
-    //jusq'au tour max 
+    //jusqu'au tour max
     void lancer() {
         for (int tour = 0; tour < maxIterations; tour++) {
             if (!affichage->estOuvert()) break;
