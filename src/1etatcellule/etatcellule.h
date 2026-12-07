@@ -9,7 +9,7 @@ public:
     virtual bool estVivant() const = 0;
 };
 
-//etats cellule definition
+//etat vivant ou mort
 class EtatVivant : public EtatCellule
 {
 public:
@@ -22,7 +22,7 @@ public:
     bool estVivant() const override { return false; }
 };
 
-//état cellule 
+//2 etat partagés pour toutes les cellules 
 inline const EtatVivant VIVANT{};
 inline const EtatMort   MORT{};
 

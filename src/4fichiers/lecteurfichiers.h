@@ -22,7 +22,7 @@ private:
         std::ifstream fichier(chemin);
 
         if (!fichier) {
-            throw std::runtime_error("Impossible d'ouvrir : " + chemin);
+            throw std::runtime_error("Impossible de prendre fichier " + chemin);
         }
         return fichier;
     }

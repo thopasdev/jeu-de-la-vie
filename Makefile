@@ -16,7 +16,7 @@ main: $(SRC) $(HEADERS)
 	$(CXX) $(CXXFLAGS) $(SRC) -o main $(LDLIBS)
 
 run: main
-	./main
+	./main grilles/planeur.txt graphique 100
 
 tests_bin: $(SRC_SANS_MAIN) $(TESTS) $(HEADERS)
 	$(CXX) $(CXXFLAGS) $(SRC_SANS_MAIN) $(TESTS) -o tests_bin $(LDLIBS)
