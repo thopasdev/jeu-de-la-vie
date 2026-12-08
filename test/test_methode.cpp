@@ -6,6 +6,14 @@
 #include "5affichage/affichageconsole.h"
 #include "6jeu/jeu.h"
 
+//test unitaire : depart + n tours = attendue ?
+bool testIterations(const Grille& depart, const Grille& attendue, int n) {
+    RegleConway conway;
+    Jeu jeu(depart, &conway, nullptr, n);   //nullptr = pas d'affichage
+    jeu.avancer(n);
+    return jeu.getGrille().estEgale(attendue);
+}
+
 int main() {
     //etats
     std::cout << "VIVANT : " << VIVANT.estVivant() << std::endl;            // 1
@@ -51,10 +59,15 @@ int main() {
         std::cout << "Erreur : " << e.what() << std::endl;
     }
 
-    //test unitaire : 2 tours -> clignotant revient pareil
-    Jeu test(g, &conway, nullptr, 2);  // nullptr = pas d'affichage
-    test.avancer(2);
-    std::cout << "Test unitaire (2 tours) : " << test.getGrille().estEgale(g) << std::endl;  // 1
+    //test unitaire : clignotant
+    Grille vertical(5, 5);          //resultat attendu apres 1 tour
+    vertical.setEtat(1, 2, &VIVANT);
+    vertical.setEtat(2, 2, &VIVANT);
+    vertical.setEtat(3, 2, &VIVANT);
+
+    std::cout << "1 tour -> vertical : " << testIterations(g, vertical, 1) << std::endl;   // 1
+    std::cout << "2 tours -> pareil : " << testIterations(g, g, 2) << std::endl;           // 1
+    std::cout << "1 tour -> pareil : " << testIterations(g, g, 1) << std::endl;            // 0
 
     return 0;
 }
